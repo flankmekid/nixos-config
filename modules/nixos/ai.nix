@@ -40,8 +40,8 @@
       OLLAMA_FLASH_ATTENTION = "1";
       # 8-bit KV cache: halves context memory with no noticeable quality loss.
       OLLAMA_KV_CACHE_TYPE = "q8_0";
-      # Hermes Agent's minimum. qwen3.5:4b at 64k is ~4.6 GB, 100% GPU.
-      # Models with a smaller native limit (qwen3:8b: 40k) get clamped to it.
+      # Default context for every model (CodeCompanion in Neovim uses this).
+      # Hermes now runs on LM Studio, so the 64k minimum no longer applies here.
       OLLAMA_CONTEXT_LENGTH = "32768";
       # Only one model in VRAM at a time; two 8B models will not fit.
       OLLAMA_MAX_LOADED_MODELS = "1";

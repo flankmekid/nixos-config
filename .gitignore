@@ -2,6 +2,9 @@
 result
 result-*
 
+# Stray npm installs
+node_modules/
+
 # direnv
 .direnv/
 

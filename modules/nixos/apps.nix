@@ -57,7 +57,6 @@ in
     qbittorrent
 
     # Files / media
-    nautilus
     mpv
     ffmpeg # convert/cut/record audio and video
     imv # lightweight image viewer
@@ -75,14 +74,10 @@ in
     swappy # annotate screenshots — genuinely useful for writeups
     hyprpicker
     libnotify
-    mpv
-    ffmpeg
 
     # Notes / study
     obsidian
-    anki
     # zotero # TEMP: 10.0.4 fails to build on current nixpkgs; re-enable later
-    zathura
     qalculate-qt
     pavucontrol
 

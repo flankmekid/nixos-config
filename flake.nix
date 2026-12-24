@@ -109,6 +109,10 @@
           }
         ];
       };
+      # The hostname is "nixos", and a plain `sudo nixos-rebuild switch` looks
+      # up /etc/nixos#<hostname>. /etc/nixos is a symlink to this repo, so this
+      # alias makes the plain command build the same system as `rebuild`.
+      nixosConfigurations.nixos = self.nixosConfigurations.laptop;
 
       # `nix fmt` to format every .nix file in the repo.
       formatter.${system} = pkgs.nixfmt;

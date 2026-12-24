@@ -53,7 +53,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # No jack.enable (deprecated: global LD_LIBRARY_PATH). For a JACK app
+    # run `pw-jack <app>`.
     wireplumber.enable = true;
   };
 

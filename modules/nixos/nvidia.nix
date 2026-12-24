@@ -36,8 +36,8 @@
     # dGPU and, with modesetting on, possibly no display.
     open = true;
 
-    # Blackwell needs >= 575. `beta` tracks the newest published branch.
-    # If a beta regresses, switch to `.stable` (or pin: see README).
+    # Blackwell needs >= 575; `stable` is past that. Switch to `.beta` only if
+    # a fix you need hasn't reached stable yet.
     package = config.boot.kernelPackages.nvidiaPackages.stable;
 
     # Mandatory for Wayland.

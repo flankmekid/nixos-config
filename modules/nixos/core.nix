@@ -76,8 +76,9 @@
     "ro_RO.UTF-8/UTF-8"
   ];
 
-  # Romanian (Programmers) = US layout + diacritics on Right Alt. Hyprland reads this too
-  # (see home/hyprland.nix, which mirrors it for the Wayland session).
+  # Romanian (Programmers) = US layout + diacritics on Right Alt. This only
+  # affects X11. Hyprland does NOT read it: the same layout and caps:escape
+  # are set again in home/caelestia-hypr.nix.
   console.keyMap = "us";
   services.xserver.xkb = {
     layout = "ro";
@@ -107,6 +108,13 @@
     nssmdns4 = true;
     openFirewall = true;
   };
+  # systemd-resolved (pulled in by Mullvad) would also answer mDNS, fighting
+  # avahi over port 5353, and LLMNR — the protocol Responder poisons. Avahi
+  # owns .local; nothing here needs LLMNR.
+  services.resolved.settings.Resolve = {
+    MulticastDNS = false;
+    LLMNR = false;
+  };
 
   # ── User account
   users.users.dawid = {
@@ -133,8 +141,7 @@
   };
   programs.zsh.enable = true;
 
-  # Keep sudo from re-prompting every 5 minutes during a long install session,
-  # and log what was run.
+  # Keep sudo from re-prompting every 5 minutes during a long install session.
   security.sudo.extraConfig = ''
     Defaults timestamp_timeout=15
     Defaults lecture=never

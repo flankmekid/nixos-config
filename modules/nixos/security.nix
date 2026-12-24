@@ -42,14 +42,10 @@
   };
   users.users.dawid.extraGroups = [ "plugdev" ];
 
-  # The tun interface the VPN creates must be allowed to carry your reverse
-  # shells back. This trusts the VPN interfaces ONLY — not your home wifi.
-  networking.firewall.trustedInterfaces = [
-    "tun0"
-    "tun1"
-  ];
-
   # Common reverse-shell / payload-hosting ports, open ONLY on the VPN.
+  # Deliberately NOT `trustedInterfaces = [ "tun0" ]`: HTB/THM VPNs are shared
+  # with other players, and trusting tun0 opens EVERY local port to them.
+  # Need another listener port? Add it here.
   # This is what lets `nc -lvnp 4444` and `python -m http.server 8000` actually
   # receive a connection back from a target box.
   networking.firewall.interfaces."tun0" = {
