@@ -12,6 +12,7 @@
     ./hyprland.nix
     ./caelestia-hypr.nix
     ./git.nix
+    ./deepseek.nix
   ];
 
   home.username = "dawid";
@@ -175,6 +176,35 @@
         esbenp.prettier-vscode
         catppuccin.catppuccin-vsc
         vscodevim.vim # muscle memory stays consistent with Neovim
+      ]
+      # Roblox / Luau — not in nixpkgs, pinned from the marketplace.
+      # Binaries (rojo, selene, stylua) come from rokit on PATH.
+      ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
+        {
+          publisher = "JohnnyMorganz";
+          name = "luau-lsp";
+          version = "1.70.1";
+          arch = "linux-x64";
+          hash = "sha256-hI/ClP00EJhp3DOp90L+hWDSpmnqyYA6Rq/elvycOtg=";
+        }
+        {
+          publisher = "evaera";
+          name = "vscode-rojo";
+          version = "2.1.2";
+          hash = "sha256-xWYQLz4o7QGGfn/zA2ztXRrb5JTsH1pMLz75fZsGNeg=";
+        }
+        {
+          publisher = "Kampfkarren";
+          name = "selene-vscode";
+          version = "1.5.1";
+          hash = "sha256-X+EJ5T3eZek/uS+1aV5eM8hHXQ17nx0Wp+BeOfFUF0w=";
+        }
+        {
+          publisher = "JohnnyMorganz";
+          name = "stylua";
+          version = "1.7.2";
+          hash = "sha256-l/znKp+myNqS8RYVAyBGn5Up9LfXs0HPUr1ZrV4CrKE=";
+        }
       ];
       # No userSettings here: that would symlink settings.json into the
       # read-only store. The activation script below copies it instead.
@@ -196,6 +226,11 @@
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
         "terminal.integrated.defaultProfile.linux" = "zsh";
+        # Roblox: luau-lsp runs `rojo sourcemap --watch` itself for Studio-style types
+        "[luau]" = { "editor.defaultFormatter" = "JohnnyMorganz.stylua"; };
+        "luau-lsp.platform.type" = "roblox";
+        "luau-lsp.sourcemap.enabled" = true;
+        "stylua.searchBinaryInPATH" = true;
       });
       target = "${config.xdg.configHome}/VSCodium/User/settings.json";
     in

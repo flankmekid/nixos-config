@@ -57,6 +57,7 @@
     wineWow64Packages.stable # run Windows .exe files (32- and 64-bit)
     winetricks # install Windows runtimes (vcrun, dotnet, fonts) into a Wine prefix
     yquake2
+    osu-lazer
 
     # Convenience wrapper: launch Steam entirely on the dGPU. For per-game
     # control instead, put `nvidia-offload %command%` in the game's launch
@@ -76,7 +77,12 @@
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     path = [ pkgs.flatpak ];
-    serviceConfig.Type = "oneshot";
+    serviceConfig = {
+      Type = "exec";
+      # Doesn't block boot any more, but don't let a stuck Flathub
+      # request hang around forever either.
+      RuntimeMaxSec = "15min";
+    };
     script = ''
       flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       flatpak install --system --noninteractive --or-update flathub org.vinegarhq.Sober org.vinegarhq.Vinegar

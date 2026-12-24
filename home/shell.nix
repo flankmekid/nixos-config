@@ -4,6 +4,7 @@
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/.cargo/bin" # `cargo install` puts binaries here
+    "$HOME/.rokit/bin" # Roblox toolchain (rojo, wally, selene...) via rokit; runs through nix-ld
   ];
   programs.zsh = {
     enable = true;

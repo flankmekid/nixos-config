@@ -14,19 +14,15 @@
   # LTS kernel. The NVIDIA module often fails to build on the newest kernel.
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages;
 
-  # systemd in the initrd: a usable emergency shell if boot fails.
-  boot.initrd.systemd.enable = true;
-
+  # (systemd initrd is now the only option upstream, so no toggle needed.)
 
   # Quiet, flicker-free boot into the Hyprland greeter.
   boot.kernelParams = [ "quiet" "splash" "rd.udev.log_level=3" ];
   boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
   boot.plymouth.enable = true;
 
-  # Compressed RAM swap instead of a swap partition. With 16-32G of RAM this is
-  # faster than swapping to disk and avoids putting swap inside (or outside) the
-  # LUKS container. Note: this rules out hibernation — see README if you want it.
+  # Compressed RAM swap, used before the 16G disk swap partition (priority 5
+  # vs -2). Faster than going to disk with 14G of RAM.
   zramSwap = {
     enable = true;
     algorithm = "zstd";

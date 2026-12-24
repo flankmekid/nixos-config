@@ -4,8 +4,21 @@
   # ── Legion kernel module: exposes fan curves, power modes (Quiet/Balanced/
   #    Performance), battery conservation mode and the keyboard backlight.
   #    Gives you the `legion_cli` / `legion_gui` tools from pkgs.lenovo-legion.
-  boot.extraModulePackages = with config.boot.kernelPackages; [ lenovo-legion-module ];
-  boot.kernelModules = [ "lenovo-legion-module" ];
+  #    The upstream Makefile installs the .ko with plain `install`, skipping
+  #    kbuild's sign step, so nixpkgs' kmodigest never writes the per-module
+  #    `.ko.cer` that the module aggregator now requires. Generate it here
+  #    (in postFixup, after stripping — strip would drop the signature).
+  #    Drop this override once nixpkgs' lenovo-legion-module does it itself.
+  boot.extraModulePackages = [
+    (config.boot.kernelPackages.lenovo-legion-module.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.buildPackages.kmodigest ];
+      postFixup = (old.postFixup or "") + ''
+        find "$out/lib/modules" -name '*.ko' -exec kmodigest {} \;
+      '';
+    }))
+  ];
+  # The module file is legion-laptop.ko → module name `legion_laptop`.
+  boot.kernelModules = [ "legion_laptop" ];
   # legion_laptop's legion_wmi also claims the gamezone WMI device
   # (887B54E3-…). Whichever module loads first wins, so load the in-tree
   # lenovo_wmi_gamezone first — fnq-profile-sync below needs its profile.
@@ -121,7 +134,7 @@
   # SSD maintenance.
   services.fstrim.enable = true;
 
-  # Don't let a completely dead battery corrupt btrfs.
+  # Power off cleanly before the battery dies mid-write.
   services.upower = {
     enable = true;
     percentageLow = 15;
