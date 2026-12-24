@@ -130,7 +130,7 @@ in
             -- on Right Alt: ă=a  â=q  î=i  ș=s  ț=t (add Shift for capitals).
             kb_layout  = "ro",
             kb_variant = "",
-            kb_options = "caps:escape", -- Caps Lock is a second Escape
+            kb_options = "", -- normal Caps Lock, on purpose (no caps:escape)
         },
     })
 

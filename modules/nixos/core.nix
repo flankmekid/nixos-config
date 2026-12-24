@@ -77,13 +77,12 @@
   ];
 
   # Romanian (Programmers) = US layout + diacritics on Right Alt. This only
-  # affects X11. Hyprland does NOT read it: the same layout and caps:escape
-  # are set again in home/caelestia-hypr.nix.
+  # affects X11. Hyprland does NOT read it: the same layout is set again in
+  # home/caelestia-hypr.nix. Caps Lock stays a normal Caps Lock in both.
   console.keyMap = "us";
   services.xserver.xkb = {
     layout = "ro";
     variant = "";
-    options = "caps:escape";
   };
 
   # ── Networking
